@@ -1,14 +1,20 @@
+import os
+
+# Must be set before importing ultralytics
+os.environ["YOLO_OFFLINE"] = "true"
+
 from collections import defaultdict, deque
 from math import dist
 
 import cv2
 import pygame
-from ultralytics import YOLO
+from ultralytics import YOLO, settings
 
-SOURCE = 0        # 0 = webcam, or "video.mp4", or "rtsp://..."
-MIN_MOVE = 15     # displacement in pixels that counts as movement
+SOURCE = 0  # 0 = webcam, or "video.mp4", or "rtsp://..."
+MIN_MOVE = 15  # displacement in pixels that counts as movement
 
-model = YOLO("yolo26n.pt")   # downloaded automatically if missing
+settings.update({"sync": False})  # disable analytics and crash reporting
+model = YOLO("yolo26n.pt")  # must exist locally, no download in offline mode
 
 # Recent center points of each tracked object, keyed by track ID
 history = defaultdict(lambda: deque(maxlen=15))
@@ -39,8 +45,15 @@ while running:
             # Draw only objects that moved far enough within the history window
             if dist(pts[0], pts[-1]) > MIN_MOVE:
                 cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
-                cv2.putText(frame, f"{model.names[int(cls)]} #{int(tid)}", (x1, y1 - 8),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+                cv2.putText(
+                    frame,
+                    f"{model.names[int(cls)]} #{int(tid)}",
+                    (x1, y1 - 8),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.6,
+                    (0, 255, 0),
+                    2,
+                )
 
     h, w = frame.shape[:2]
     if screen is None:  # create a frameless window matching the frame size
