@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "It recognizes objects in a video stream"
 readme = "README.md"
 authors = [
-    { name = "Tardigrada07", email = "tardigrada07@runbox.com" }
+    { name = "Tardigrada07" }
 ]
 requires-python = ">=3.13"
 dependencies = [
