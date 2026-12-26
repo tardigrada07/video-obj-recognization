@@ -1,7 +1,7 @@
 [project]
 name = "video-obj-recognization"
 version = "0.1.0"
-description = "It recognizes objects in a video stream"
+description = "Real-time moving object detection from a video stream"
 readme = "README.md"
 authors = [
     { name = "Tardigrada07" }
